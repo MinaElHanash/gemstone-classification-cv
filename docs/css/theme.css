@@ -1,0 +1,999 @@
+/* ==========================================================================
+   GEMSTONE PRESENTATION — "Faceted Obsidian & Jewel Light" Design System
+   ECE359 & ECE465 Signal Processing for Multimedia
+   ========================================================================== */
+
+:root {
+  /* Stage Dimensions (Strict 16:9 Logical Canvas) */
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --stage-scale: 1;
+
+  /* Safe Zone Padding */
+  --safe-top: 64px;
+  --safe-right: 92px;
+  --safe-bottom: 96px;
+  --safe-left: 92px;
+
+  /* Obsidian Vault Surfaces */
+  --bg-letterbox: #03050a;
+  --bg-vault: #070a12;
+  --bg-canvas: #090d18;
+  --bg-surface: #0f1626;
+  --bg-surface-elevated: #141e33;
+  --bg-surface-glass: rgba(15, 22, 38, 0.72);
+  --bg-surface-subtle: rgba(15, 22, 38, 0.45);
+
+  /* Crisp 1px Luminous Borders */
+  --border-subtle: rgba(148, 163, 184, 0.13);
+  --border-default: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(203, 213, 225, 0.34);
+  --border-specular: rgba(255, 255, 255, 0.09);
+
+  /* Typography Ink Hierarchy */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b9bb4;
+  --text-dim: #64748b;
+
+  /* Semantic Jewel Accents */
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --emerald-border: rgba(16, 185, 129, 0.38);
+  --emerald-glow: rgba(16, 185, 129, 0.24);
+
+  --sapphire: #38bdf8;
+  --sapphire-soft: rgba(56, 189, 248, 0.14);
+  --sapphire-border: rgba(56, 189, 248, 0.38);
+  --sapphire-glow: rgba(56, 189, 248, 0.22);
+
+  --amethyst: #a855f7;
+  --amethyst-soft: rgba(168, 85, 247, 0.14);
+  --amethyst-border: rgba(168, 85, 247, 0.4);
+  --amethyst-glow: rgba(168, 85, 247, 0.24);
+
+  --ruby: #f43f5e;
+  --ruby-soft: rgba(244, 63, 94, 0.14);
+  --ruby-border: rgba(244, 63, 94, 0.38);
+  --ruby-glow: rgba(244, 63, 94, 0.22);
+
+  --gold: #f59e0b;
+  --gold-soft: rgba(245, 158, 11, 0.14);
+  --gold-border: rgba(245, 158, 11, 0.4);
+  --gold-glow: rgba(245, 158, 11, 0.24);
+
+  /* Active Speaker Default Accent (Overridden per slide) */
+  --accent-primary: var(--emerald);
+  --accent-secondary: var(--sapphire);
+  --accent-soft: var(--emerald-soft);
+  --accent-border: var(--emerald-border);
+
+  /* Font Stacks (Google Fonts + Crisp Offline System Fallbacks) */
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 18px 44px -18px rgba(0, 0, 0, 0.65),
+                 inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --shadow-elevated: 0 28px 64px -20px rgba(0, 0, 0, 0.78),
+                     inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+
+  /* Motion Curves */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Reset & Viewport Stage Container
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-letterbox);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+}
+
+.deck-viewport {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #090e1c 0%, var(--bg-letterbox) 85%);
+  overflow: hidden;
+}
+
+.deck-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform: translate(-50%, -50%) scale(var(--stage-scale));
+  transform-origin: center center;
+  background: var(--bg-vault);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.14), 0 40px 120px rgba(0, 0, 0, 0.85);
+}
+
+/* Subtle Obsidian Ambient Facet Backdrop (Persistent behind slides) */
+.stage-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.stage-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 920px 620px at 86% 12%, var(--stage-glow-a, rgba(16, 185, 129, 0.085)) 0%, transparent 65%),
+    radial-gradient(ellipse 840px 640px at 12% 88%, var(--stage-glow-b, rgba(56, 189, 248, 0.07)) 0%, transparent 65%),
+    linear-gradient(165deg, #080c17 0%, #070a12 52%, #060910 100%);
+  transition: background 0.7s ease;
+}
+
+.stage-backdrop-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 48%, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 48%, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+}
+
+.stage-facet-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
+}
+
+/* Speaker Ambient Glow Modes on Stage */
+.deck-stage[data-speaker="speaker1"] {
+  --stage-glow-a: rgba(16, 185, 129, 0.095);
+  --stage-glow-b: rgba(56, 189, 248, 0.08);
+  --accent-primary: var(--emerald);
+  --accent-secondary: var(--sapphire);
+  --accent-soft: var(--emerald-soft);
+  --accent-border: var(--emerald-border);
+}
+
+.deck-stage[data-speaker="speaker2"] {
+  --stage-glow-a: rgba(168, 85, 247, 0.105);
+  --stage-glow-b: rgba(245, 158, 11, 0.075);
+  --accent-primary: var(--amethyst);
+  --accent-secondary: var(--gold);
+  --accent-soft: var(--amethyst-soft);
+  --accent-border: var(--amethyst-border);
+}
+
+.deck-stage[data-speaker="both"] {
+  --stage-glow-a: rgba(56, 189, 248, 0.09);
+  --stage-glow-b: rgba(168, 85, 247, 0.085);
+  --accent-primary: var(--sapphire);
+  --accent-secondary: var(--gold);
+  --accent-soft: var(--sapphire-soft);
+  --accent-border: var(--sapphire-border);
+}
+
+.deck-stage[data-speaker="none"] {
+  --stage-glow-a: rgba(56, 189, 248, 0.07);
+  --stage-glow-b: rgba(16, 185, 129, 0.06);
+  --accent-primary: var(--sapphire);
+  --accent-secondary: var(--emerald);
+  --accent-soft: var(--sapphire-soft);
+  --accent-border: var(--sapphire-border);
+}
+
+/* ==========================================================================
+   Typography Primitives
+   ========================================================================== */
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--accent-primary);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.slide-subtitle {
+  font-size: 27px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  font-weight: 400;
+  max-width: 1380px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.body-text {
+  font-size: 27px;
+  line-height: 1.46;
+  color: var(--text-secondary);
+}
+
+.body-sm {
+  font-size: 23px;
+  line-height: 1.44;
+  color: var(--text-secondary);
+}
+
+.caption-text {
+  font-size: 20px;
+  line-height: 1.38;
+  color: var(--text-muted);
+}
+
+/* Semantic Text Colors */
+.text-emerald { color: var(--emerald); }
+.text-sapphire { color: var(--sapphire); }
+.text-amethyst { color: var(--amethyst); }
+.text-ruby { color: var(--ruby); }
+.text-gold { color: var(--gold); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+
+/* Subtle Gradient Text Accents */
+.gradient-emerald {
+  background: linear-gradient(125deg, #34d399 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-amethyst {
+  background: linear-gradient(125deg, #c084fc 0%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-prism {
+  background: linear-gradient(120deg, #f8fafc 10%, #38bdf8 55%, #10b981 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   Faceted Glass Cards & Semantic Accents
+   ========================================================================== */
+
+.card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(19, 28, 48, 0.88) 0%, rgba(12, 18, 32, 0.94) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.card-compact {
+  padding: 22px 26px;
+  border-radius: var(--radius-md);
+}
+
+.card-glass {
+  background: linear-gradient(160deg, rgba(18, 27, 46, 0.62) 0%, rgba(10, 15, 27, 0.72) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.card-accent-emerald {
+  border-color: var(--emerald-border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(16, 185, 129, 0.25);
+}
+.card-accent-emerald::before {
+  background: linear-gradient(90deg, transparent 0%, var(--emerald) 50%, transparent 100%);
+  opacity: 0.75;
+}
+
+.card-accent-sapphire {
+  border-color: var(--sapphire-border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(56, 189, 248, 0.25);
+}
+.card-accent-sapphire::before {
+  background: linear-gradient(90deg, transparent 0%, var(--sapphire) 50%, transparent 100%);
+  opacity: 0.75;
+}
+
+.card-accent-amethyst {
+  border-color: var(--amethyst-border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(168, 85, 247, 0.28);
+}
+.card-accent-amethyst::before {
+  background: linear-gradient(90deg, transparent 0%, var(--amethyst) 50%, transparent 100%);
+  opacity: 0.75;
+}
+
+.card-accent-gold {
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(245, 158, 11, 0.25);
+}
+.card-accent-gold::before {
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+  opacity: 0.75;
+}
+
+.card-accent-ruby {
+  border-color: var(--ruby-border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(244, 63, 94, 0.25);
+}
+.card-accent-ruby::before {
+  background: linear-gradient(90deg, transparent 0%, var(--ruby) 50%, transparent 100%);
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   Badges, Pills & Semantic Tags
+   ========================================================================== */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 17px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border-default);
+  background: rgba(15, 22, 38, 0.8);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pill-emerald {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: #6ee7b7;
+}
+
+.pill-sapphire {
+  background: var(--sapphire-soft);
+  border-color: var(--sapphire-border);
+  color: #7dd3fc;
+}
+
+.pill-amethyst {
+  background: var(--amethyst-soft);
+  border-color: var(--amethyst-border);
+  color: #d8b4fe;
+}
+
+.pill-gold {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: #fcd34d;
+}
+
+.pill-ruby {
+  background: var(--ruby-soft);
+  border-color: var(--ruby-border);
+  color: #fda4af;
+}
+
+/* ==========================================================================
+   Minimal Stage HUD (Bottom Progress, Breadcrumb, Speaker Badge, Controls)
+   ========================================================================== */
+
+.deck-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  padding: 0 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 10, 18, 0.78) 100%);
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  pointer-events: auto;
+}
+
+.hud-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hud-breadcrumb-sep {
+  color: var(--text-dim);
+}
+
+.hud-speaker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 22, 38, 0.78);
+  color: var(--text-secondary);
+  transition: border-color 0.35s ease, background 0.35s ease, color 0.35s ease, opacity 0.25s ease;
+}
+
+.hud-speaker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.hud-speaker-pill[data-speaker="speaker1"] {
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.38);
+  color: #5eead4;
+}
+
+.hud-speaker-pill[data-speaker="speaker2"] {
+  background: rgba(168, 85, 247, 0.14);
+  border-color: rgba(168, 85, 247, 0.42);
+  color: #e9d5ff;
+}
+
+.hud-speaker-pill[data-speaker="both"] {
+  background: rgba(56, 189, 248, 0.13);
+  border-color: rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+}
+
+.hud-speaker-pill[data-speaker="none"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-counter {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  padding-right: 6px;
+}
+
+.hud-counter strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.hud-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.42;
+  transition: opacity 0.25s ease;
+}
+
+.deck-hud:hover .hud-controls,
+.hud-controls:focus-within {
+  opacity: 1;
+}
+
+.hud-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 22, 38, 0.72);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(30, 41, 68, 0.92);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.hud-btn:active {
+  transform: scale(0.95);
+}
+
+.hud-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.hud-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Progress Hairline at Very Bottom of Stage */
+.hud-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.12);
+  z-index: 45;
+  overflow: hidden;
+}
+
+.hud-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--emerald) 0%, var(--sapphire) 50%, var(--amethyst) 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+  transition: width 0.45s var(--ease-expo);
+}
+
+/* ==========================================================================
+   Overview Grid Overlay (Shortcut: O)
+   ========================================================================== */
+
+.overview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 8, 15, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-expo), visibility 0.28s;
+}
+
+.overview-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.overview-overlay:not(.is-open) *,
+.overview-thumb-inner .slide {
+  pointer-events: none !important;
+}
+
+.overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 36px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.overview-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.overview-hint {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.overview-close {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.overview-close:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.overview-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 36px 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+  align-content: start;
+}
+
+.overview-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-expo), border-color 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+  color: inherit;
+  padding: 0;
+}
+
+.overview-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.overview-card.is-current {
+  border-color: var(--sapphire);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+}
+
+.overview-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-vault);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.overview-thumb-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.overview-meta {
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.overview-meta-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-meta-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.overview-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sapphire);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Presenter Notes & 25:00 Pacing Timer Drawer (Shortcut: P)
+   ========================================================================== */
+
+.presenter-drawer {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  z-index: 180;
+  background: rgba(10, 15, 28, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(calc(100% + 28px));
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.32s var(--ease-expo), visibility 0.32s;
+  user-select: text;
+}
+
+.presenter-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.presenter-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.presenter-header-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.presenter-timer-box {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(15, 22, 38, 0.65);
+}
+
+.timer-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.timer-clock {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--emerald);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-clock.is-warning { color: var(--gold); }
+.timer-clock.is-overtime { color: var(--ruby); }
+
+.timer-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.timer-bar-track {
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--emerald), var(--sapphire));
+  transition: width 0.5s linear, background 0.4s ease;
+}
+
+.timer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.timer-btn {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.timer-btn:hover {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-strong);
+}
+
+.timer-btn-primary {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: var(--emerald-border);
+  color: #6ee7b7;
+}
+
+.presenter-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.presenter-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.presenter-notes-content {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  white-space: pre-line;
+}
+
+.presenter-notes-content strong {
+  color: var(--text-primary);
+}
+
+.presenter-next-card {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(15, 22, 38, 0.55);
+  border-radius: 0 0 16px 16px;
+}
+
+.presenter-next-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.presenter-next-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Blackout Curtain (Shortcut: B)
+   ========================================================================== */
+
+.blackout-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #000000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s ease, visibility 0.32s;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24px;
+}
+
+.blackout-curtain.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.blackout-hint {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(148, 163, 184, 0.25);
+}

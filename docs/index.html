@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Gemstone Classification Using Computer Vision — ECE465</title>
+
+  <!-- Crisp Typography with Graceful Offline Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Core Design System & Slide Layouts -->
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/slides.css" />
+</head>
+<body>
+  <main class="deck-viewport" aria-label="Presentation Stage">
+    <div id="deck-stage" class="deck-stage" data-speaker="both">
+
+      <!-- Persistent Faceted Obsidian Ambient Backdrop -->
+      <div class="stage-backdrop" aria-hidden="true">
+        <div class="stage-backdrop-grid"></div>
+        <svg class="stage-facet-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="facetStrokeA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(56,189,248,0.16)" />
+              <stop offset="50%" stop-color="rgba(16,185,129,0.06)" />
+              <stop offset="100%" stop-color="rgba(168,85,247,0.14)" />
+            </linearGradient>
+          </defs>
+          <polygon points="1540,0 1920,0 1920,380 1720,210" fill="none" stroke="url(#facetStrokeA)" stroke-width="1" />
+          <line x1="1540" y1="0" x2="1720" y2="210" stroke="rgba(148,163,184,0.07)" stroke-width="1" />
+          <line x1="1920" y1="0" x2="1720" y2="210" stroke="rgba(148,163,184,0.07)" stroke-width="1" />
+          <polygon points="0,780 260,1080 0,1080" fill="none" stroke="rgba(148,163,184,0.07)" stroke-width="1" />
+          <line x1="0" y1="920" x2="170" y2="975" stroke="rgba(148,163,184,0.06)" stroke-width="1" />
+        </svg>
+      </div>
+
+      <!-- Modular Slide Mount Container -->
+      <div id="slides-container" class="slides-container"></div>
+
+      <!-- Minimal Bottom HUD -->
+      <footer id="deck-hud" class="deck-hud">
+        <div class="hud-left">
+          <div id="hud-speaker-pill" class="hud-speaker-pill" data-speaker="both">
+            <span class="hud-speaker-dot"></span>
+            <span id="hud-speaker-label">Team · Joint Presentation</span>
+          </div>
+          <div id="hud-breadcrumb" class="hud-breadcrumb">
+            <span>ACT I</span>
+            <span class="hud-breadcrumb-sep">/</span>
+            <span>Title</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div id="hud-counter" class="hud-counter"><strong>01</strong> / 01</div>
+          <div class="hud-controls" role="toolbar" aria-label="Presentation Controls">
+            <button id="btn-prev" class="hud-btn" type="button" title="Previous Slide (←)">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button id="btn-next" class="hud-btn" type="button" title="Next Slide (→ / Space)">
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <button id="btn-overview" class="hud-btn" type="button" title="Slide Overview Grid (O)">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+            </button>
+            <button id="btn-notes" class="hud-btn" type="button" title="Presenter Notes & 25:00 Timer (P)">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </button>
+            <button id="btn-fullscreen" class="hud-btn" type="button" title="Toggle Fullscreen (F)">
+              <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Bottom Progress Hairline -->
+      <div class="hud-progress-track" aria-hidden="true">
+        <div id="hud-progress-fill" class="hud-progress-fill"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Slide Overview Grid Overlay (Shortcut: O) -->
+  <aside id="overview-overlay" class="overview-overlay" aria-label="Slide Overview">
+    <div class="overview-header">
+      <div class="overview-title">
+        <span>Slide Overview</span>
+        <span class="overview-hint">Click any slide to jump · Esc or O to close</span>
+      </div>
+      <button id="overview-close" class="overview-close" type="button">Close (Esc)</button>
+    </div>
+    <div id="overview-grid" class="overview-grid"></div>
+  </aside>
+
+  <!-- Presenter Notes & 25:00 Pacing Timer Drawer (Shortcut: P) -->
+  <aside id="presenter-drawer" class="presenter-drawer" aria-label="Presenter Notes and Pacing Timer">
+    <div class="presenter-header">
+      <div class="presenter-header-title">
+        <span>Presenter Console</span>
+      </div>
+      <button id="presenter-close" class="overview-close" type="button">Close (P)</button>
+    </div>
+
+    <div class="presenter-timer-box">
+      <div class="timer-top-row">
+        <div id="timer-clock" class="timer-clock">25:00</div>
+        <div id="timer-sub" class="timer-sub">Elapsed 00:00 / 25:00</div>
+      </div>
+      <div class="timer-bar-track">
+        <div id="timer-bar-fill" class="timer-bar-fill"></div>
+      </div>
+      <div class="timer-actions">
+        <button id="timer-toggle" class="timer-btn timer-btn-primary" type="button">Start 25:00</button>
+        <button id="timer-reset" class="timer-btn" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="presenter-body">
+      <div id="presenter-meta-row" class="presenter-meta-row"></div>
+      <div id="presenter-notes-content" class="presenter-notes-content"></div>
+    </div>
+
+    <div class="presenter-next-card">
+      <div class="presenter-next-label">Up Next</div>
+      <div id="presenter-next-title" class="presenter-next-title">—</div>
+    </div>
+  </aside>
+
+  <!-- Blackout Curtain (Shortcut: B) -->
+  <div id="blackout-curtain" class="blackout-curtain" aria-label="Screen Blackout">
+    <span class="blackout-hint">Screen blacked out — press B or Esc to resume</span>
+  </div>
+
+  <!-- Locally Vendored Anime.js v3.2.2 (100% Offline) with CDN Fallback -->
+  <script src="vendor/anime.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js';document.head.appendChild(s);"></script>
+
+  <!-- Core Presentation Engine Modules -->
+  <script src="js/animations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/engine.js"></script>
+
+  <!-- Modular Act Slide Decks (Authored Independently in Parallel) -->
+  <script src="slides/act1.js"></script>
+  <script src="slides/act2.js"></script>
+  <script src="slides/act3.js"></script>
+  <script src="slides/act4.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.GemDeck && typeof window.GemDeck.init === 'function') {
+        window.GemDeck.init();
+      }
+    });
+  </script>
+</body>
+</html>

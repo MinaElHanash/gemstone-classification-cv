@@ -1,0 +1,971 @@
+/* ==========================================================================
+   GEMSTONE PRESENTATION — Slide Layouts, Widgets, Code, Charts & Print CSS
+   ========================================================================== */
+
+.slides-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.slide.is-active,
+.slide.is-exiting {
+  visibility: visible;
+}
+
+.slide.is-active {
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.slide.is-exiting {
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* ==========================================================================
+   Standard Slide Header & Body Structure
+   ========================================================================== */
+
+.slide-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 34px;
+  flex-shrink: 0;
+}
+
+.slide-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slide-header-aside {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding-bottom: 6px;
+}
+
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* ==========================================================================
+   Grid & Flex Layout Helpers (Safe 1728 x 912 Content Zone)
+   ========================================================================== */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  min-height: 0;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  min-height: 0;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  min-height: 0;
+}
+
+.split-55-45 {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 30px;
+  min-height: 0;
+}
+
+.split-45-55 {
+  display: grid;
+  grid-template-columns: 1fr 1.22fr;
+  gap: 30px;
+  min-height: 0;
+}
+
+.split-60-40 {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 30px;
+  min-height: 0;
+}
+
+.split-40-60 {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 30px;
+  min-height: 0;
+}
+
+.flex-1 { flex: 1; min-height: 0; }
+.h-full { height: 100%; }
+
+.stack-xs { display: flex; flex-direction: column; gap: 10px; }
+.stack-sm { display: flex; flex-direction: column; gap: 16px; }
+.stack-md { display: flex; flex-direction: column; gap: 22px; }
+.stack-lg { display: flex; flex-direction: column; gap: 30px; }
+
+.row-center { display: flex; align-items: center; gap: 14px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+/* ==========================================================================
+   Archetype 1: Hero Title Slide
+   ========================================================================== */
+
+.hero-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.28fr 0.72fr;
+  gap: 56px;
+  align-items: center;
+  min-height: 0;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 74px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  font-size: 26px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  max-width: 900px;
+}
+
+.hero-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Archetype 2: Act / Section Divider Slide
+   ========================================================================== */
+
+.divider-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: 0 40px;
+  gap: 24px;
+}
+
+.divider-watermark {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-family: var(--font-display);
+  font-size: 360px;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: rgba(148, 163, 184, 0.045);
+  pointer-events: none;
+  user-select: none;
+}
+
+.divider-line {
+  width: 140px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 0 18px var(--accent-soft);
+}
+
+.divider-title {
+  font-family: var(--font-display);
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 1280px;
+}
+
+.divider-desc {
+  font-size: 27px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 1020px;
+}
+
+/* ==========================================================================
+   KPI Cards & Metric Readouts
+   ========================================================================== */
+
+.kpi-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(19, 28, 48, 0.88) 0%, rgba(12, 18, 32, 0.94) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.kpi-value-sm {
+  font-size: 48px;
+}
+
+.kpi-label {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.kpi-sub {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Lists (Executive Density: Clean Bullets & Numbered Steps)
+   ========================================================================== */
+
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 32px;
+  font-size: 30px;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+.bullet-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 11px;
+  height: 11px;
+  background: var(--accent-primary);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px var(--accent-soft);
+}
+
+.bullet-list li strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bullet-list.compact li {
+  font-size: 27px;
+  line-height: 1.38;
+  gap: 14px;
+}
+
+.numbered-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  counter-reset: step-counter;
+}
+
+.numbered-list li {
+  counter-increment: step-counter;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  font-size: 29px;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+.numbered-list li::before {
+  content: counter(step-counter, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.numbered-list li strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Bottom Takeaway / Callout Banner
+   ========================================================================== */
+
+.callout-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 28px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.11) 0%, rgba(15, 22, 38, 0.85) 55%);
+  border: 1px solid var(--emerald-border);
+  border-left: 4px solid var(--emerald);
+  flex-shrink: 0;
+}
+
+.callout-banner.callout-sapphire {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.11) 0%, rgba(15, 22, 38, 0.85) 55%);
+  border-color: var(--sapphire-border);
+  border-left-color: var(--sapphire);
+}
+
+.callout-banner.callout-amethyst {
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.12) 0%, rgba(15, 22, 38, 0.85) 55%);
+  border-color: var(--amethyst-border);
+  border-left-color: var(--amethyst);
+}
+
+.callout-banner.callout-gold {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.12) 0%, rgba(15, 22, 38, 0.85) 55%);
+  border-color: var(--gold-border);
+  border-left-color: var(--gold);
+}
+
+.callout-banner.callout-ruby {
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.12) 0%, rgba(15, 22, 38, 0.85) 55%);
+  border-color: var(--ruby-border);
+  border-left-color: var(--ruby);
+}
+
+.callout-text {
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.callout-text span {
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Executive Data Tables
+   ========================================================================== */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 22px;
+}
+
+.data-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.data-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table td.num,
+.data-table th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table tr.is-highlight td {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.data-table tr.is-highlight td:first-child {
+  border-left: 3px solid var(--emerald);
+}
+
+/* ==========================================================================
+   Inline Animated Metric Bar (data-anim="bar")
+   ========================================================================== */
+
+.metric-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-bar-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 17px;
+}
+
+.metric-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.metric-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--emerald), var(--sapphire));
+}
+
+.metric-bar-fill.fill-amethyst {
+  background: linear-gradient(90deg, var(--amethyst), var(--gold));
+}
+
+.metric-bar-fill.fill-gold {
+  background: linear-gradient(90deg, #f59e0b, #fde047);
+}
+
+.metric-bar-fill.fill-ruby {
+  background: linear-gradient(90deg, #f43f5e, #fb7185);
+}
+
+/* ==========================================================================
+   Media / Figure Frame (For Extracted Notebook Images & Gemstone Visuals)
+   ========================================================================== */
+
+.media-frame {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(170deg, rgba(17, 25, 43, 0.9) 0%, rgba(10, 15, 28, 0.96) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 0;
+  box-shadow: var(--shadow-card);
+}
+
+.media-frame-viewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #060911;
+  overflow: hidden;
+}
+
+.media-frame-viewport.is-light-plot {
+  background: #f8fafc;
+}
+
+.media-frame-viewport img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.media-frame-caption {
+  padding: 13px 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.media-frame-caption strong {
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Widget A: Interactive Before / After Image Comparison Slider (.ba-slider)
+   ========================================================================== */
+
+.ba-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: #060911;
+  box-shadow: var(--shadow-elevated);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  --ba-pos: 50%;
+}
+
+.ba-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ba-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ba-layer-before {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0);
+  -webkit-clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0);
+}
+
+.ba-layer-after {
+  z-index: 1;
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ba-pos);
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--sapphire) 0%, #ffffff 50%, var(--emerald) 100%);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(9, 13, 24, 0.92);
+  border: 2px solid var(--sapphire);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 8px 24px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  pointer-events: auto;
+  cursor: ew-resize;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.ba-slider:hover .ba-handle,
+.ba-slider.is-dragging .ba-handle {
+  transform: translate(-50%, -50%) scale(1.08);
+  border-color: var(--emerald);
+}
+
+.ba-label {
+  position: absolute;
+  top: 18px;
+  z-index: 6;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.ba-label-before {
+  left: 18px;
+  background: rgba(244, 63, 94, 0.2);
+  border: 1px solid var(--ruby-border);
+  color: #fecdd3;
+}
+
+.ba-label-after {
+  right: 18px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid var(--emerald-border);
+  color: #a7f3d0;
+}
+
+.ba-instruction {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 10, 18, 0.78);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Widget B: Syntax-Highlighted Code Spotlight Card (.code-card)
+   ========================================================================== */
+
+.code-card {
+  display: flex;
+  flex-direction: column;
+  background: #0a0f1c;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  min-height: 0;
+}
+
+.code-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 20px;
+  background: rgba(15, 22, 38, 0.9);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.code-card-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.code-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.code-card-title {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-left: 12px;
+}
+
+.code-card-lang {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sapphire);
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--sapphire-soft);
+  border: 1px solid var(--sapphire-border);
+}
+
+.code-card-body {
+  padding: 18px 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  line-height: 1.54;
+  color: #e2e8f0;
+  flex: 1;
+}
+
+.code-line {
+  display: flex;
+  align-items: baseline;
+  padding: 3px 22px 3px 16px;
+  border-left: 3px solid transparent;
+  white-space: pre;
+  position: relative;
+}
+
+.code-line.is-dim {
+  opacity: 0.56;
+}
+
+.code-line.is-highlight {
+  background: rgba(56, 189, 248, 0.11);
+  border-left-color: var(--sapphire);
+  opacity: 1;
+}
+
+.code-line.is-highlight-emerald {
+  background: rgba(16, 185, 129, 0.12);
+  border-left-color: var(--emerald);
+  opacity: 1;
+}
+
+.code-line.is-highlight-amethyst {
+  background: rgba(168, 85, 247, 0.13);
+  border-left-color: var(--amethyst);
+  opacity: 1;
+}
+
+.code-ln {
+  width: 42px;
+  flex-shrink: 0;
+  color: var(--text-dim);
+  text-align: right;
+  padding-right: 16px;
+  user-select: none;
+  font-size: 17px;
+}
+
+.code-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.code-note {
+  margin-left: 16px;
+  padding: 3px 12px;
+  border-radius: 6px;
+  font-size: 16.5px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid var(--emerald-border);
+  color: #6ee7b7;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Obsidian Jewel Syntax Tokens */
+.tok-kw { color: #c084fc; font-weight: 500; }
+.tok-fn { color: #38bdf8; }
+.tok-str { color: #34d399; }
+.tok-num { color: #fbbf24; }
+.tok-cm { color: #64748b; font-style: italic; }
+.tok-cls { color: #f472b6; }
+.tok-op { color: #94a3b8; }
+
+/* ==========================================================================
+   Widget C: Pure SVG Chart Container (.chart-card)
+   ========================================================================== */
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.chart-mount {
+  flex: 1;
+  min-height: 220px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-mount svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   Widget D: Animated SVG Pipeline Flowchart (.pipeline-stage)
+   ========================================================================== */
+
+.pipeline-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pipeline-stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pipeline-node-box {
+  fill: #0f172a;
+  stroke: rgba(148, 163, 184, 0.32);
+  stroke-width: 1.5;
+  rx: 14;
+}
+
+.pipeline-edge {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.45);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* ==========================================================================
+   Print / PDF Export Mode (@media print)
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 1920px !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #070a12 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .deck-hud,
+  .hud-progress-track,
+  .overview-overlay,
+  .presenter-drawer,
+  .blackout-curtain,
+  .ba-instruction {
+    display: none !important;
+  }
+
+  .deck-viewport {
+    position: static !important;
+    overflow: visible !important;
+    background: #070a12 !important;
+  }
+
+  .deck-stage {
+    position: static !important;
+    transform: none !important;
+    width: 1920px !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  .stage-backdrop {
+    display: none !important;
+  }
+
+  .slides-container {
+    position: static !important;
+    height: auto !important;
+  }
+
+  .slide {
+    position: relative !important;
+    inset: auto !important;
+    width: 1920px !important;
+    height: 1080px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    background: radial-gradient(ellipse 920px 620px at 86% 12%, rgba(16, 185, 129, 0.08) 0%, transparent 65%),
+                radial-gradient(ellipse 840px 640px at 12% 88%, rgba(56, 189, 248, 0.07) 0%, transparent 65%),
+                #070a12 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .slide:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  [data-anim],
+  [data-anim="stagger"] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+  }
+}
