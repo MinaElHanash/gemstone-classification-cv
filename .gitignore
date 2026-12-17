@@ -1,0 +1,26 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Datasets & large binary checkpoints
+*.pth
+*.pt
+*.ckpt
+*.h5
+data/
+gems/
+train_*/
+test_*/
+
+# Large exported PDFs (use live GitHub Pages /docs deck instead)
+*_Slides*.pdf
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
