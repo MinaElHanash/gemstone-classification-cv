@@ -1,0 +1,55 @@
+{
+  "source_notebook": "c:\\Users\\ElHanash\\Downloads\\Gemstone_Classification_Polished_Pipeline_Final.ipynb",
+  "output_directory": "C:\\Users\\ElHanash\\.gemini\\antigravity\\scratch\\gemstone-presentation\\assets\\notebook_contrib",
+  "total_images": 4,
+  "images": [
+    {
+      "filename": "fig1_ablation_benchmark.png",
+      "notebook_saved_name": "fig1_ablation_benchmark.png",
+      "cell_index": 12,
+      "output_index": 0,
+      "mime_type": "image/png",
+      "width": 1139,
+      "height": 509,
+      "context": "Cell 6 (code cell 12): Master Ablation Benchmark Bar Chart comparing unseen 68-class test accuracy (284 images) across human expert, original Chow & Reyes-Aldasoro (2022) baselines, and the team's label-free dual-pipeline + fine-tuned DL systems.",
+      "visualizes": "7-bar accuracy comparison with horizontal reference lines for Original Paper Best (69.4%) and Best Human Expert (66.9%): Human Expert (Best, 175m) 66.9%, Paper Frozen ResNet-50 63.4%, Paper Leaked Oracle RF 69.4%, Ours: Blind Gate + Paper RF 65.1%, Ours: Blind Gate + ResNet-50 79.9%, Ours: Blind Gate + EffNet-B0 76.8%, Ours: Blind Gate + Soft-Vote 79.9%.",
+      "recommended_slide_use": "Act 4 / Results Headline slide (Speaker 2 — ML & DL)."
+    },
+    {
+      "filename": "fig2_confused_pairs.png",
+      "notebook_saved_name": "fig2_confused_pairs.png",
+      "cell_index": 12,
+      "output_index": 1,
+      "mime_type": "image/png",
+      "width": 1039,
+      "height": 509,
+      "context": "Cell 6 (code cell 12): Top-10 Most Confused Gemstone Pairs horizontal grouped bar chart comparing misclassified test images Before (Blind RF 522-d) vs. After (Validation-selected CNN Soft-Vote).",
+      "visualizes": "Top-10 confused class pairs showing total errors drop from 21 to 7 (-66.7%) with 5 pairs completely eliminated (0 errors): Citrine->Beryl Golden (3->2), Rhodolite->Kunzite (2->0), Sapphire Yellow->Citrine (2->1), Aquamarine->Topaz (2->2), Sapphire Pink->Kunzite (2->0), Coral->Onyx Red (2->1), Zircon->Aquamarine (2->0), Sapphire Blue->Tanzanite (2->0), Rhodolite->Bixbite (2->0), Sapphire Purple->Amethyst (2->1).",
+      "recommended_slide_use": "Act 4 / Error Analysis & Fine-Grained Disambiguation slide (Speaker 2 — ML & DL)."
+    },
+    {
+      "filename": "fig3_segmentation_diagnostics.png",
+      "notebook_saved_name": "fig3_segmentation_diagnostics.png",
+      "cell_index": 12,
+      "output_index": 2,
+      "mime_type": "image/png",
+      "width": 1269,
+      "height": 1459,
+      "context": "Cell 6 (code cell 12): 6x4 Visual Segmentation & Tight-Crop Diagnostic Grid across 6 challenging test gemstones (Diamond, Aquamarine, Amazonite, Alexandrite, Emerald, Onyx Black).",
+      "visualizes": "4 columns per gem (Raw, Gray Otsu mask + score + PASS/FAIL, Sat Otsu mask + score + PASS/FAIL, Winning Tight Crop +10% margin): Diamond (Gray 0.92 vs Sat 0.88 -> Grayscale), Aquamarine (0.84 vs 0.84 -> Grayscale), Amazonite (0.83 vs 0.68 -> Grayscale), Alexandrite (0.82 vs 0.63 -> Grayscale), Emerald (0.89 vs 0.51 -> Grayscale, beating Saturation reflection blob), Onyx Black (0.82 vs 0.42 -> Grayscale, recovering stone where Saturation shatters).",
+      "recommended_slide_use": "Act 3 / Pillar 1 Blind Dual-Pipeline Visual Proof slide (Speaker 1 — Image Processing)."
+    },
+    {
+      "filename": "fig4_live_demo_emerald.png",
+      "notebook_saved_name": "fig4_live_demo_example.png",
+      "cell_index": 14,
+      "output_index": 0,
+      "mime_type": "image/png",
+      "width": 1307,
+      "height": 390,
+      "context": "Cell 7 (code cell 14): 1-Click Live Blind Inference Demo on an unseen raw Emerald test photo showing end-to-end zero-label deployment.",
+      "visualizes": "3-panel end-to-end inference pipeline: (1) Unseen Raw Photo (Ground Truth: Emerald on dark reflective background), (2) Blind Mask & Tight Crop (Selected: Grayscale), (3) CNN Soft-Vote Top-5 confidence bar chart: Emerald 94.7%, Bixbite 0.4%, Chrome Diopside 0.3%, Tsavorite 0.3%, Amazonite 0.2%.",
+      "recommended_slide_use": "Act 4 / End-to-End Live Blind Deployment Demo slide (Joint / Finale)."
+    }
+  ]
+}
